@@ -1,5 +1,8 @@
 # API Calling to ChatGPT
 
+🔗 **GitHub Repository:**  
+https://github.com/gretcb/API-Calling-to-ChatGPT
+
 Generate SEO-friendly product listings automatically using the OpenAI Vision API and Python.
 
 ## Features
