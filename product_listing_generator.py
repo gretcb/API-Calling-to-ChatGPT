@@ -65,27 +65,55 @@ except Exception as error:
 # -------------------------------------------------
 
 products_data = [
+
     {
+
         "id": 1,
-        "name": "Hansel y Gretel",
-        "price": 19.95,
-        "category": "Books",
-        "image_path": "images/producto1.png"
-    },
-    {
-        "id": 2,
-        "name": "Hansel y Gretel",
-        "price": 24.95,
-        "category": "Books",
-        "image_path": "images/producto2.png"
-    },
-    {
-        "id": 3,
+
         "name": "The Original Folk & Fairy Tales of the Brothers Grimm",
+
         "price": 34.95,
+
         "category": "Books",
-        "image_path": "images/producto3.png"
+
+        "image_path": "images/producto1.png",
+
+        "additional_info": "Collection of original Brothers Grimm fairy tales"
+
+    },
+
+    {
+
+        "id": 2,
+
+        "name": "Hansel y Gretel",
+
+        "price": 24.95,
+
+        "category": "Books",
+
+        "image_path": "images/producto2.png",
+
+        "additional_info": "Illustrated edition adapted by Stephen King and Maurice Sendak"
+
+    },
+
+    {
+
+        "id": 3,
+
+        "name": "Hansel y Gretel",
+
+        "price": 19.95,
+
+        "category": "Books",
+
+        "image_path": "images/producto3.png",
+
+        "additional_info": "Illustrated edition designed by Agnese Baruzzi"
+
     }
+
 ]
 
 print(f"Products prepared: {len(products_data)}")
@@ -148,6 +176,16 @@ Analyze both the provided product information and the product image before writi
 
 Identify colors, materials, typography, illustrations, packaging, design elements and any other visible characteristics that may help create a more accurate product listing.
 
+Treat each product independently.
+
+Do not reuse information from previous products.
+
+The product name provided below is the primary source of truth.
+
+Use the image only to enrich the description with visible details such as colors, typography, illustrations, layout and design.
+
+If the image and the product name appear inconsistent, prioritize the provided product name and avoid making assumptions.
+
 Product Information:
 - Name: {product_name}
 - Price: ${price:.2f}
@@ -168,6 +206,8 @@ Create a product listing that includes:
 - Highlight benefits, not only features
 - Mention only details visible in the image or provided information
 - Avoid clichés, excessive hype, forced jokes or overly humorous language
+- The title and description must remain consistent with the provided product name.
+- Do not describe the product as Hansel and Gretel unless that title is explicitly provided or clearly visible in the image.
 
 3. Key Features
 - Exactly 5 bullet points
@@ -248,63 +288,110 @@ prompt = create_product_listing_prompt(
     product_name=product["name"],
     price=product["price"],
     category=product["category"],
-    additional_info="Classic fairy-tale book"
+    additional_info=product.get("additional_info")
 )
 
 print("\n=== PROMPT PREVIEW ===")
 print(prompt[:700])
 
 # -------------------------------------------------
-# TEST: Generate listing for the first product
+# PROCESS MULTIPLE PRODUCTS
+# Generate, parse and save listings for all products
 # -------------------------------------------------
 
-product = products_data[0]
+generated_listings = []
 
-prompt = create_product_listing_prompt(
-    product_name=product["name"],
-    price=product["price"],
-    category=product["category"],
-    additional_info="Illustrated fairy-tale book"
-)
+for product in products_data:
+    print(f"\nProcessing product {product['id']}: {product['name']}")
 
-encoded_image = encode_image_to_base64(product["image_path"])
+    try:
+        # Check that the product image exists
+        if not os.path.exists(product["image_path"]):
+            raise FileNotFoundError(
+                f"Image not found: {product['image_path']}"
+            )
 
-response = client.responses.create(
-    model="gpt-4.1-mini",
-    input=[
-        {
-            "role": "user",
-            "content": [
+        # Create the prompt for this product
+        prompt = create_product_listing_prompt(
+            product_name=product["name"],
+            price=product["price"],
+            category=product["category"],
+            additional_info=product.get("additional_info")
+        )
+
+        # Convert the image to Base64
+        encoded_image = encode_image_to_base64(
+            product["image_path"]
+        )
+
+        # Send the product information and image to OpenAI
+        response = client.responses.create(
+            model="gpt-4.1-mini",
+            input=[
                 {
-                    "type": "input_text",
-                    "text": prompt
-                },
-                {
-                    "type": "input_image",
-                    "image_url": f"data:image/jpeg;base64,{encoded_image}"
+                    "role": "user",
+                    "content": [
+                        {
+                            "type": "input_text",
+                            "text": prompt
+                        },
+                        {
+                            "type": "input_image",
+                            "image_url": (
+                                f"data:image/jpeg;base64,{encoded_image}"
+                            )
+                        }
+                    ]
                 }
             ]
+        )
+
+        # Convert the API response into a Python dictionary
+        parsed_listing = parse_json_response(
+            response.output_text
+        )
+
+        # Store the original product data and generated listing
+        result = {
+            "product_id": product["id"],
+            "original_name": product["name"],
+            "price": product["price"],
+            "category": product["category"],
+            "image_path": product["image_path"],
+            "listing": parsed_listing
         }
-    ]
-)
 
-print("\n=== GENERATED PRODUCT LISTING ===")
-print(response.output_text)
+        generated_listings.append(result)
 
-# ---------------------------------------
-# TEST: Parse the API Response
-# ---------------------------------------
+        print("Listing generated successfully.")
+        print(f"Title: {parsed_listing['title']}")
 
-try:
-    parsed_listing = parse_json_response(response.output_text)
+    except FileNotFoundError as error:
+        print(f"Image error: {error}")
 
-    print("\n=== PARSED JSON CHECK ===")
-    print(f"Title: {parsed_listing['title']}")
-    print(f"Features found: {len(parsed_listing['features'])}")
-    print("JSON parsed successfully!")
+    except json.JSONDecodeError as error:
+        print(f"JSON parsing error: {error}")
+        print("Raw model response:")
+        print(response.output_text)
 
-except json.JSONDecodeError as error:
-    print("\nJSON parsing failed.")
-    print(f"Error: {error}")
-    print("Raw response:")
-    print(response.output_text)
+    except Exception as error:
+        print(f"Unexpected error: {error}")
+
+
+# -------------------------------------------------
+# SAVE RESULTS TO JSON
+# -------------------------------------------------
+
+output_path = "output/generated_listings.json"
+
+with open(output_path, "w", encoding="utf-8") as output_file:
+    json.dump(
+        generated_listings,
+        output_file,
+        ensure_ascii=False,
+        indent=4
+    )
+
+print("\nProcessing completed.")
+print(f"Successful listings: {len(generated_listings)}")
+print(f"Results saved to: {output_path}")

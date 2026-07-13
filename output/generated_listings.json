@@ -1,0 +1,59 @@
+[
+    {
+        "product_id": 1,
+        "original_name": "The Original Folk & Fairy Tales of the Brothers Grimm",
+        "price": 34.95,
+        "category": "Books",
+        "image_path": "images/producto1.png",
+        "listing": {
+            "title": "The Original Folk & Fairy Tales of the Brothers Grimm",
+            "description": "Discover the timeless magic of classic storytelling with The Original Folk & Fairy Tales of the Brothers Grimm. This collection showcases the complete first edition of beloved fairy tales, presented with intricate silhouette illustrations that bring each story to life. The striking dark purple cover features elegant, nature-inspired artwork, including a prominent tree and whimsical characters that hint at the enchanting worlds within. Ideal for readers who appreciate authentic folk tales and beautifully crafted design, this book invites you to explore the rich heritage and enduring charm of the Brothers Grimm’s stories.",
+            "features": [
+                "Complete first edition of original Brothers Grimm tales",
+                "Rich silhouette illustrations throughout the book",
+                "Elegant dark purple cover with nature-themed artwork",
+                "Includes a wide range of timeless folk and fairy stories",
+                "Perfect for classic fairy tale lovers and collectors"
+            ],
+            "keywords": "Brothers Grimm, fairy tales, folk tales, classic stories, original edition, illustrated book, silhouette art, classic literature, storytelling, fairy tale collection, timeless tales, folklore, dark purple cover, reading gift, literary classic"
+        }
+    },
+    {
+        "product_id": 2,
+        "original_name": "Hansel y Gretel",
+        "price": 24.95,
+        "category": "Books",
+        "image_path": "images/producto2.png",
+        "listing": {
+            "title": "Hansel y Gretel Illustrated Edition by King & Sendak",
+            "description": "Discover the timeless tale of Hansel y Gretel in this beautifully illustrated edition adapted by Stephen King and Maurice Sendak. This captivating book features richly detailed artwork that breathes new life into the classic story, inviting readers to explore a world of adventure and mystery. Perfect for collectors and fans of literary adaptations, it offers a unique blend of imaginative storytelling and stunning visuals. The compact square format and elegant typography make it a standout addition to any bookshelf, ideal for both reading and display.",
+            "features": [
+                "Classic tale adapted by Stephen King and Maurice Sendak",
+                "Rich, detailed illustrations that enhance the story",
+                "Compact square format perfect for display",
+                "Elegant typography and distinct cover art",
+                "Ideal for collectors and literary fans alike"
+            ],
+            "keywords": "Hansel y Gretel book, illustrated edition, Stephen King adaptation, Maurice Sendak art, classic fairy tale, collectible book, literary adaptation, children's storybook, beautifully illustrated, storybook with art, unique book design, fantasy tale, timeless classic, detailed illustrations"
+        }
+    },
+    {
+        "product_id": 3,
+        "original_name": "Hansel y Gretel",
+        "price": 19.95,
+        "category": "Books",
+        "image_path": "images/producto3.png",
+        "listing": {
+            "title": "Hansel y Gretel Illustrated Edition by Agnese Baruzzi",
+            "description": "Discover the timeless tale of Hansel y Gretel in this beautifully illustrated edition designed by Agnese Baruzzi. Featuring a charming cover inspired by a gingerbread house, this book invites readers into a world of enchantment and wonder. The warm, pastel tones and intricate silhouettes create a visually engaging experience, perfect for both young readers and collectors. This edition captures the magic of the classic story while adding a fresh artistic touch, making it an ideal addition to any bookshelf or a heartfelt gift.",
+            "features": [
+                "Classic Hansel y Gretel story in Spanish",
+                "Designed and illustrated by Agnese Baruzzi",
+                "Colorful, whimsical gingerbread house cover",
+                "Appealing silhouettes of main characters",
+                "Perfect gift or collector’s item for story lovers"
+            ],
+            "keywords": "Hansel y Gretel book, illustrated edition, Agnese Baruzzi, fairy tale book, Spanish children’s book, classic story, gingerbread house design, whimsical illustrations, collectible book, storybook gift, children’s literature, fairy tale art"
+        }
+    }
+]
