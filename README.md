@@ -56,3 +56,9 @@ The application validates image paths before calling the API and continues proce
 Example:
 
 ![Error Handling](images/error_handling_example.png)
+
+## Successful Execution
+
+The application successfully generated product listings for three different products.
+
+![Successful Run](images/examplelist.png)
